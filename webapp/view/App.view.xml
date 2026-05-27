@@ -1,0 +1,10 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    controllerName="my.project.project1.controller.App">
+
+     <App id="app">
+     <Label text="Naveen kumar"></Label>
+    </App>
+</mvc:View>
+

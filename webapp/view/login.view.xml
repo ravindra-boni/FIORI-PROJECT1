@@ -1,0 +1,35 @@
+<mvc:View 
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    controllerName="my.project.project1.controller.login">
+
+  <Page title="Employee Details">
+
+    <f:SimpleForm>
+        <f:content>
+            <Label text="Emp ID" />
+            <Input id="idEmpID" width="200px" maxLength="5"/>
+
+            <Label text="Emp Name" />
+            <Input id="idEmpName" width="400px"/>
+
+            <Label text="Salary" />
+            <Input id="idEmpSal" width="180px"/>
+
+            <Label text="Currency" />
+            <Input id="idEmpCurr" width="120px"/>
+
+             <Label text="password" />
+            <Input id="idEmppass" width="120px"/>
+
+
+        </f:content>
+    </f:SimpleForm>
+<Button text="onGototask" accessibleRole="Link" press="onGoTotask" />
+    <Button 
+        id="MyButton"
+        text="Click Me"
+        press="clickMe"/>
+        </Page>
+</mvc:View>

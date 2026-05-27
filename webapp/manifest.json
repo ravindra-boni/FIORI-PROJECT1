@@ -1,0 +1,190 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "my.project.project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.22.0",      
+           
+      "toolsId": "58e43139-2457-4f7a-b109-75acec3a85f2"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+          "sap.ui.comp": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "my.project.project1.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "flip",
+        "type": "View",
+        "viewType": "XML",
+        "path": "my.project.project1.view",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": "View1",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "name": "RouteView2",
+          "pattern": "View2",
+          "target": [
+            "TargetView2"
+          ]
+        },
+        {
+          "name": "RouteForm",
+          "pattern": "Form",
+          "target": [
+            "TargetForm"
+          ]
+        },
+            {
+          "name": "RouteView3",
+          "pattern": "View3",
+          "target": [
+            "TargetView3"
+          ]
+        },
+         {
+          "name": "Routedemo",
+          "pattern": "demo",
+          "target": [
+            "Targetdemo"
+          ]
+        },
+        {
+          "name": "Routetask",
+          "pattern": "task",
+          "target": [
+            "Targettask"
+          ]
+        },
+
+          {
+          "name": "Routelogin",
+          "pattern": "login",
+          "target": [
+            "Targetlogin"
+          ]
+          },
+           {
+          "name": "RouteFilter",
+          "pattern": "Filter",
+          "target": [
+            "TargetFilter"
+          ]
+          },
+          {
+          "name": "Routedata",
+          "pattern": "data",
+          "target": [
+            "Targetdata"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "View1",
+          "name": "View1"
+        },
+        "TargetView2": {
+          "id": "View2",
+          "name": "View2"
+        },
+        "TargetForm": {
+          "id": "Form",
+          "name": "Form"
+        },
+          "Targetdemo": {
+          "id": "demo",
+          "name": "demo"
+        },
+         "TargetView3": {
+          "id": "View3",
+          "name": "View3"
+        },
+        "Targettask": {
+          "id": "task",
+          "name": "task"
+        },
+         "Targetlogin": {
+          "id": "login",
+          "name": "login"
+         },
+         "TargetFilter": {
+          "id": "Filter",
+          "name": "Filter"
+         },
+          "Targetdata": {
+          "id": "data",
+          "name": "data"
+         }
+      }
+    },
+        "rootView": {
+      "viewName": "my.project.project1.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true  
+  }
+  }
+}

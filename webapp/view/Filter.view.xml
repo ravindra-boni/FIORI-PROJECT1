@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="my.project.project1.controller.Filter"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Employees">
+
+        <content>
+
+            <!-- Buttons -->
+            <HBox class="sapUiSmallMargin">
+                <Button text="Filter Age > 25" press="onFilter" type="Emphasized"/>
+                <Button text="Sort by Age" press="onSort"/>
+                <Button text="Reset" press="onReset"/>
+            </HBox>
+
+            <!-- Table -->
+            <Table
+                id="empTable"
+                items="{emp>/employees}">
+
+                <columns>
+                    <Column>
+                        <Text text="Name"/>
+                    </Column>
+                    <Column>
+                        <Text text="Age"/>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{emp>name}"/>
+                            <Text text="{emp>age}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

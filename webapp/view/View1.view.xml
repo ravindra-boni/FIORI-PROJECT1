@@ -1,0 +1,132 @@
+<mvc:View controllerName="my.project.project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+        xmlns ="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+    <Page  title="{i18n>title}">
+        <content>
+            <VBox>
+                <Text  text="welcome to SAP UI5"/>
+                <HBox>
+                    <Label text="Name" class="labelClass sapUiSmallMarginBegin"/>
+                    <Input type="Text" class="sapUiSmallMarginBegin"/>
+                </HBox>
+                <Button  text="{i18n>enter product}" press="onPress" />
+                <Button text="Press Me" press="onPress" />
+                <Button text="{i18n>appTitle}" />
+                <Button text="login" width="500px" />
+
+
+
+                <Button text="submit" width="100%" />
+                <Button text="Success" type="Accept" />
+                <Button text="Delete" type="Reject" />
+                <!-- Red -->
+                <Button text="Normal" type="Default" />
+                <Button text="Submit" type="Emphasized" press="onSubmit" />
+                <!--Bluee-->
+                <Button text="Custom" class="myButton" />
+                
+
+        
+                <Button icon ="sap-icon://add" class="circleButton" />
+                <Button text="{i18n>submit}" class="pillButton" />
+                <Button text="Rectangle" class="rectangleButton" />
+                <Button text="{i18n>save}" textDirection="RTL" />
+
+
+                <Button text="Save" icon="sap-icon://save" iconFirst="true" />
+                <Button text="Save" icon="sap-icon://save" iconFirst="false" />
+
+
+                <Button text="Download" icon="sap-icon://download" activeIcon="sap-icon://accept" />
+
+<VBox >
+                <Button text="Go to Page" accessibleRole="Link" press="onGoToDemo" />
+
+
+
+                <Button text="new demo View3" accessibleRole="Link" press="onGoToView3"/>
+                <Button text = "View2 page" press="onGoToView2"/>
+
+</VBox>
+                <Button text="Open Form" ariaHasPopup="Dialog" />
+
+
+                <Button text="Inbox" badgeStyle="Default" />
+                <Button text="Alerts" badgeStyle="Attention" />
+
+
+                <Button text="Hello 123 مرحبا" textDirection="LTR" />
+                <Button text="Hello 123 مرحبا" textDirection="RTL" />
+
+                <Button text="Submit" enabled="true" />
+                <Button text="Submit" enabled="false" />
+
+
+                
+                <Button text="Play" icon="sap-icon://media-play" activeIcon="sap-icon://media-pause" />
+
+                <Button text="Favorite" icon="sap-icon://favorite" activeIcon="sap-icon://unfavorite" />
+
+
+
+                <ComboBox items="{demoModel>/Products}">
+                    <core:Item key="{demoModel>ProductName}" text="{demoModel>ProductName}" />
+                </ComboBox>
+            </VBox>
+   
+
+            <Panel headerText="Product Image" expandable="true" expanded="true">
+                <content>
+                    <Image src="https://appexchange.salesforce.com/partners/servlet/servlet.FileDownload?file=00P4V00000oo8cAUAQ" width="15em" />
+                    <Text text="This is a product description" />
+                </content>
+            </Panel>
+
+
+            <Panel width="auto" class="sapUiResponsiveMargin">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Header"/>
+                        <ToolbarSpacer />
+                        <Button icon="sap-icon://settings" />
+                        <Button icon="sap-icon://drop-down-list" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <content>
+                    <Text text="Lorem ipsum dolor st amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat" />
+                </content>
+            </Panel>
+
+
+
+
+            <Table items="{demoModel>/Products}">
+                <columns>
+                    <Column >
+                        <Label text="Product ID" />
+                    </Column>
+                    <Column >
+                        <Label text="ProductName" />
+                    </Column>
+                    <Column >
+                        <Label text="category code " />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{demoModel>Product ID}"></Text>
+                            <Text text="{demoModel>ProductName}"></Text>
+                            <Text text="{demoModel>category code}"></Text>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
+
+

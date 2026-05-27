@@ -1,0 +1,37 @@
+<mvc:View
+    controllerName="my.project.project1.controller.Form"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <VBox class="sapUiSmallMargin">
+
+        <!-- Category -->
+        <ComboBox
+            id="categoryCombo"
+            width="250px"
+            placeholder="Select Category"
+            items="{/categories}"
+            selectionChange="onCategoryChange">
+
+            <core:Item key="{key}" text="{text}" />
+        </ComboBox>
+
+        <!-- GO Button -->
+        <Button
+            text="Go"
+            class="sapUiSmallMarginTop"
+            press="onGoPress" />
+
+        <!-- RESULT LIST (THIS IS THE FIX) -->
+        <List  
+            id="resultList"
+            items="{resultModel>/}">
+
+            <StandardListItem
+                title="{resultModel>name}" />
+        </List>
+
+    </VBox>
+
+</mvc:View>

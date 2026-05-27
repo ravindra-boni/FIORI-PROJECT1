@@ -1,0 +1,148 @@
+<mvc:View
+    controllerName="my.project.project1.controller.task"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table">
+
+    <Page title="Charge Back Report">
+
+        <content>
+
+            <VBox>
+
+                <!-- HEADER FILTER BAR -->
+                <fb:FilterBar
+                    id="filterBar"
+                    persistencyKey="cbReport"
+                    useToolbar="true"
+                    search="onSearch"
+                    showClearOnFB="true">
+
+                    <fb:filterGroupItems>
+
+                        <fb:FilterGroupItem groupName="G1" name="Region" label="Region">
+                            <fb:control>
+                                <ComboBox items="{/regions}">
+                                    <core:Item key="{key}" text="{text}" />
+                                </ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem groupName="G1" name="BusinessArea" label="Business Area">
+                            <fb:control>
+                                <ComboBox items="{/businessAreas}">
+                                    <core:Item key="{key}" text="{text}" />
+                                </ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem groupName="G1" name="Office" label="Office">
+                            <fb:control>
+                                <ComboBox items="{/offices}">
+                                    <core:Item key="{key}" text="{text}" />
+                                </ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem groupName="G1" name="Service" label="Service">
+                            <fb:control>
+                                <ComboBox items="{/services}">
+                                    <core:Item key="{key}" text="{text}" />
+                                </ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem groupName="G1" name="PO" label="Purchase Order">
+                            <fb:control>
+                                <Input />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        <fb:FilterGroupItem groupName="G1" name="PR" label="Purchase Requisition">
+                            <fb:control>
+                                <Input />
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                    </fb:filterGroupItems>
+
+                </fb:FilterBar>
+
+                <!-- TOOLBAR ACTIONS (like download/settings in screenshot) -->
+                <OverflowToolbar>
+                    <ToolbarSpacer />
+                    <Button icon="sap-icon://download" press="onExport"/>
+                    <Button icon="sap-icon://action-settings" press="onSettings"/>
+                </OverflowToolbar>
+
+                <!-- TABLE -->
+                <Table
+                    id="reportTable"
+                    inset="false"
+                    items="{reportModel>/}"
+                    growing="true"
+                    mode="None"
+                    class="sapUiSmallMarginTop">
+
+                    <columns>
+
+                        <Column><Text text="Office"/></Column>
+                        <Column><Text text="Order"/></Column>
+                        <Column><Text text="Order Item Amount"/></Column>
+                        <Column><Text text="Qty"/></Column>
+                        <Column><Text text="Status"/></Column>
+                        <Column><Text text="DFR"/></Column>
+                        <Column><Text text="PRQ Diff"/></Column>
+                        <Column><Text text="PO Diff"/></Column>
+                        <Column><Text text="Grant"/></Column>
+                        <Column><Text text="Grant Exp Days"/></Column>
+                        <Column><Text text="Funds Commitment"/></Column>
+
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+
+                            <cells>
+
+                                <Text text="{reportModel>office}"/>
+
+                                <ObjectIdentifier
+                                    title="{reportModel>order}"
+                                    text="Order ID"/>
+
+                                <Text text="{reportModel>amount}"/>
+
+                                <Text text="{reportModel>qty}"/>
+
+                                <ObjectStatus
+                                    text="{reportModel>status}"
+                                    state="{= ${reportModel>status} === 'Processed' ? 'Success' : 'Error' }"/>
+
+                                <Link text="{reportModel>dfr}" press="onDFRClick"/>
+
+                                <Text text="{reportModel>prqDiff}"/>
+
+                                <Text text="{reportModel>poDiff}"/>
+
+                                <Text text="{reportModel>grant}"/>
+
+                                <Text text="{reportModel>grantDays}"/>
+
+                                <Text text="{reportModel>fund}"/>
+
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+    </Page>
+
+</mvc:View>

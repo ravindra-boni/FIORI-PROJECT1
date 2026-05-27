@@ -1,0 +1,65 @@
+<mvc:View controllerName="my.project.project1.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+    xmlns:core="sap.ui.core">
+
+    <Page title="Products Table &amp; Users">
+        <content>
+
+            <Select change="onSelectChange">
+                <core:Item key="None" text="None"/>
+                <core:Item key="SingleSelect" text="SingleSelect"/>
+                <core:Item key="MultiSelect" text="MultiSelect"/>
+            </Select>
+            <SearchField width="100%" placeholder="Search Products" liveChange="onProductSearch" />
+            
+<Toolbar>
+    <Title text="Products"/>
+    <ToolbarSpacer/>
+    <Input  placeholder="Enter Price" width="120px"/>
+    <Input  placeholder="Enter Location" width="120px"/>
+    <Button text="Filter price" press="onFilterByPrice"/>
+</Toolbar>
+
+            <Table  items="{/Products}" mode="None" headerText="Product Details" growing="true" growingThreshold="3">
+                <columns>
+                    <Column><Text text="Name"/></Column>
+                    <Column><Text text="Price"/> </Column>
+                    <Column><Text text="Location"/></Column>
+                </columns>
+ 
+                <items><ColumnListItem>
+                        <cells><Text text="{Name}"/>
+                            <Text text="{Price}"/>
+                            <Text text="{Location}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+
+            <Title text="Users Table" />
+
+            <SearchField width="100%" placeholder="Type in a last name" liveChange="onUserSearch" />
+            <Table  items="{/users}">
+                <columns>
+                    <Column> <Text text="User Name" /></Column>
+                    <Column> <Text text="First Name" /></Column>
+                    <Column> <Text text="Last Name" /></Column>
+                    <Column><Text text="Age" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Input value="{username}" />
+                            <Input value="{firstName}" />
+                            <Input value="{lastName}" />
+                            <Input value="{age}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

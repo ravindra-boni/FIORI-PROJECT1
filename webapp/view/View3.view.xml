@@ -1,0 +1,28 @@
+<mvc:View
+    controllerName="my.project.project1.controller.View3"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m" xmlns:core="sap.ui.core">
+
+    <VBox class="sapUiSmallMargin">
+
+        <Input
+            id="deptInput"
+            placeholder=" select Department"
+            showValueHelp="true"
+            valueHelpRequest="onDeptF4" />
+
+        <Input
+            id="skillInput"
+            placeholder="Skills"
+            showValueHelp="true"
+            valueHelpRequest="onSkillF4" />
+
+        <Input
+            id="addressInput"
+            placeholder="Address"
+            showValueHelp="true"
+            valueHelpRequest="onAddressF4" />
+
+    </VBox>
+
+</mvc:View>

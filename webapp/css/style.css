@@ -1,0 +1,42 @@
+/* Enter your custom styles here */
+.labelClass {
+    background-color:crimson ;
+    font-style : italic;
+
+}
+
+[id$="textId"] {
+    font-weight: bold;
+
+}
+.circleButton {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+.pillButton {
+  border-radius: 25px;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+    .rectangleButton {
+  border-radius: 0px;
+  padding: 0 12px;
+  height: 36px;
+}
+.loginContainer {
+    margin-top: 80px;
+}
+.totalRow {
+    background-color: #d9ecff !important;  /* light blue */
+    font-weight: bold;
+}
+.totalRow {
+    background-color: #d9ecff !important;  /* light blue */
+    font-weight: bold;
+    color: white;
+}
+
+
+

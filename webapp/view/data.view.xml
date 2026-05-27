@@ -1,0 +1,98 @@
+<mvc:View
+    controllerName="my.project.project1.controller.data"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+
+<SplitApp id="splitApp">
+
+    <!-- LEFT SIDE -->
+
+    <masterPages>
+
+        <Page title="Employees">
+
+            <content>
+
+                <SearchField width="100%" />
+
+                <List
+                    id="empList"
+                    mode="SingleSelectMaster"
+                    selectionChange="onSelect">
+
+                    <StandardListItem
+                        title="John"
+                        description="IT"
+                        info="1001"
+                        type="Active"/>
+
+                    <StandardListItem
+                        title="David"
+                        description="HR"
+                        info="1002"
+                        type="Active"/>
+
+                    <StandardListItem
+                        title="Ravi"
+                        description="Finance"
+                        info="1003"
+                        type="Active"/>
+
+                </List>
+
+            </content>
+
+        </Page>
+
+    </masterPages>
+
+    <!-- RIGHT SIDE -->
+
+    <detailPages>
+
+        <Page title="Employee Details">
+
+            <content>
+
+                <VBox class="sapUiMediumMargin">
+
+                    <ObjectHeader
+                        title="Employee Name"
+                        number="1001"/>
+
+                    <f:SimpleForm
+                        editable="false"
+                        layout="ResponsiveGridLayout">
+
+                        <Label text="Employee ID"/>
+                        <Text text="1001"/>
+
+                        <Label text="Employee Name"/>
+                        <Text text="John"/>
+
+                        <Label text="Department"/>
+                        <Text text="IT"/>
+
+                        <Label text="Designation"/>
+                        <Text text="Developer"/>
+
+                        <Label text="Email"/>
+                        <Text text="john@gmail.com"/>
+
+                        <Label text="Phone"/>
+                        <Text text="999999999"/>
+
+                    </f:SimpleForm>
+
+                </VBox>
+
+            </content>
+
+        </Page>
+
+    </detailPages>
+
+</SplitApp>
+
+</mvc:View>

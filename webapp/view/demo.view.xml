@@ -1,0 +1,77 @@
+<mvc:View
+    controllerName="my.project.project1.controller.demo"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page title="Dashboard">
+
+        <content>
+
+            <!-- USER INFO (SimpleForm) -->
+            <form:SimpleForm
+ title="Employee Details"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                class="sapUiSmallMargin">
+                <Label text="Edit Mode"/>
+    <Switch state="{ui>/editMode}" change="onToggleEdit" />
+
+<Label text="Name"/>
+<Input value="{/name}"  width="300px"  editable="{ui>/editMode}"/>
+
+<Label text="Email"/>
+<Input value="{/email}"  width="300px"  editable="{ui>/editMode}"/>
+
+<Label text="Phone"/>
+<Input value="{/phone}"  width="300px"  editable="{ui>/editMode}"/>
+
+<Label text="Age"/>
+<Input value="{/age}"  width="300px"  editable="{ui>/editMode}"/>
+
+<Title text="Address Section" level="H4" class="sapUiSmallMarginTop"/>
+                <Button text="View Address"
+                    type="Emphasized" width="300px" 
+                    press="onAddressPress"/>
+
+            </form:SimpleForm>
+
+            <!-- PROJECT TABLE -->
+            <Table items="{/projects}" headerText="Projects">
+
+                <columns>
+                    <Column><Text text="ID"/></Column>
+                    <Column><Text text="Name"/></Column>
+                    <Column><Text text="Status"/></Column>
+                    <Column><Text text="Budget"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem type="Active" press="onProjectPress">
+                        <cells>
+                            <Text text="{projectId}"/>
+                            <Text text="{name}"/>
+                                  <ObjectStatus
+                                text="{status}"
+                                state="{= ${status} === 'Completed' ? 'Success' : 'Warning' }"/>
+                            <Text text="{budget}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+            <!-- 🚀 SKILLS SECTION (CHIPS UI) -->
+          
+
+<Title text="skills" level="H4" class="sapUiSmallMarginTop"/>
+<Tokenizer tokens="{/skills}">
+    <tokens>
+        <Token text="{name}" />
+    </tokens>
+</Tokenizer>
+
+        </content>
+    </Page>
+
+</mvc:View>
